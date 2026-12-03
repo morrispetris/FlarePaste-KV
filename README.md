@@ -24,6 +24,17 @@ npx wrangler kv namespace create PASTES   # put the id in wrangler.toml
 npx wrangler deploy
 ```
 
+## GUI
+Open `/` in a browser — everything is in the single `worker.js`, no assets to host:
+- Editor with line numbers, Tab support, live line/byte count
+- Drag & drop a text file (or *Open file…*), up to 2 MiB
+- Expiry presets (never / 10 min / 1 h / 1 day / 7 days / 30 days) and custom ID
+- After creating: copyable link, raw link, and delete token, plus *Delete now*
+- *Recent pastes in this browser* list (localStorage only — nothing is listed server-side)
+- Paste view page: line numbers, Copy, Raw, Download .txt, wrap toggle, delete-with-token form
+- Light/dark theme (follows your system, toggle in the header)
+- If `CREATE_TOKEN` is set on the Worker, enter it in the GUI's *Create token* field
+
 ## Use
 ```bash
 echo hello | curl --data-binary @- https://YOUR_WORKER.workers.dev/
