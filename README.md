@@ -6,8 +6,18 @@ No R2 (so no R2 activation / payment method), no D1, no build step, single file.
 FlareDrive is a file drive, not a pure pastebin: drag-drop / large files / folders /
 thumbnails on Pages + R2. If you only need text/code/log sharing, KV is enough.
 
+## Images
+Small images up to 2 MiB work too, stored in KV as raw bytes (no base64, no R2):
+- GUI: drag & drop an image, pick it with *Open file…*, or paste one from the clipboard
+- API: `POST /api/upload` with multipart form field `file` (plus optional `ttl_seconds` / `custom_id`)
+- curl: `curl --data-binary @pic.png -H 'Content-Type: image/png' https://YOUR_WORKER.workers.dev/`
+- Allowed formats: PNG, JPEG, GIF, WebP, AVIF, BMP, ICO — the magic bytes are checked,
+  the declared type is not trusted. **SVG is not allowed** (it can carry script).
+- View page shows the image with its real dimensions; `/raw/:id` serves the original
+  bytes with the correct `Content-Type` (`?dl=1` downloads), so links work as hotlinks.
+
 ## Limits (by design)
-- 2 MiB per paste in this code (KV itself allows 25 MiB values — raise `MAX_BYTES` if needed)
+- 2 MiB per paste **or image** in this code (KV itself allows 25 MiB values — raise `MAX_BYTES` if needed)
 - KV free tier: 1 GB storage, 100k reads/day, 1k writes/deletes/day
 - No folders, no large-file / multipart upload, no thumbnails — that's what R2 was for
 
@@ -27,7 +37,7 @@ npx wrangler deploy
 ## GUI
 Open `/` in a browser — everything is in the single `worker.js`, no assets to host:
 - Editor with line numbers, Tab support, live line/byte count
-- Drag & drop a text file (or *Open file…*), up to 2 MiB
+- Drag & drop a text file or small image (or *Open file…*), paste an image from the clipboard, up to 2 MiB; image uploads show a preview in the result card
 - Expiry presets (never / 10 min / 1 h / 1 day / 7 days / 30 days) and custom ID
 - After creating: copyable link, raw link, and delete token, plus *Delete now*
 - *Recent pastes in this browser* list (localStorage only — nothing is listed server-side)
